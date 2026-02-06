@@ -1,0 +1,845 @@
+{
+  "name": "YouTube Trend Catcher",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# TREND CATCHER\n## I want to check people in my niche, the content they make, the response to that content, do a combine analysis to give me high quality video ideas",
+        "height": 1088,
+        "width": 3376,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1040,
+        -688
+      ],
+      "typeVersion": 1,
+      "id": "4e5a3712-52fc-451d-88ed-832856732246",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "limit": 10,
+        "filters": {
+          "channelId": "UC4FK5DEcMLB3CyJcbJfZEJA",
+          "publishedAfter": "={{ $now.minus(7, 'days') }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        -416
+      ],
+      "id": "1a28db47-94d4-4b90-9a57-296ecd3cf3d0",
+      "name": "Nick Puru",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "GmdOdqJbxHJt3BOQ",
+          "name": "RAG-demo-project"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "limit": 10,
+        "filters": {
+          "channelId": "UCbo-KbSjJDG6JWQ_MTZ_rNA",
+          "publishedAfter": "={{ $now.minus(7, 'days') }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        -272
+      ],
+      "id": "a8b47b29-1b75-4fe6-ac32-91a96c7ae594",
+      "name": "Nick Saraev",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "GmdOdqJbxHJt3BOQ",
+          "name": "RAG-demo-project"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "limit": 10,
+        "filters": {
+          "channelId": "UC2ojq-nuP8ceeHqiroeKhBA",
+          "publishedAfter": "={{ $now.minus(7, 'days') }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        -128
+      ],
+      "id": "460c4505-6de3-430b-a423-75316447dfbe",
+      "name": "Nate Herk",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "GmdOdqJbxHJt3BOQ",
+          "name": "RAG-demo-project"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "limit": 10,
+        "filters": {
+          "channelId": "UCui4jxDaMb53Gdh-AZUTPAg",
+          "publishedAfter": "={{ $now.minus(7, 'days') }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        176
+      ],
+      "id": "d0e2b7dc-6eaa-4c6c-ae97-7fb24132b4b8",
+      "name": "Liams Ottley",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "GmdOdqJbxHJt3BOQ",
+          "name": "RAG-demo-project"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "limit": 10,
+        "filters": {
+          "channelId": "UCxVxcTULO9cFU6SB9qVaisQ",
+          "publishedAfter": "={{ $now.minus(7, 'days') }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        16
+      ],
+      "id": "816e80fa-f89c-4c7f-957f-9a3c77320b3b",
+      "name": "Jack Roberts",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "GmdOdqJbxHJt3BOQ",
+          "name": "RAG-demo-project"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 5
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -240,
+        -176
+      ],
+      "id": "153a8f5f-85d3-403a-b5e9-6ec28e10b77f",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        48,
+        -128
+      ],
+      "id": "04b802d8-a7e7-4ca7-846e-cab941d72aa2",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "604f7902-4d25-4132-ba15-ca8b2b296486",
+              "name": "snippet.title",
+              "value": "={{ $json.items[0].snippet.title }}",
+              "type": "string"
+            },
+            {
+              "id": "09a79f6c-be5e-4c1f-bdd3-fe6943538868",
+              "name": "id.videoId",
+              "value": "={{ $json.items[0].id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        -32
+      ],
+      "id": "a167c3c1-0bf6-4d60-8a44-ff9396e49114",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "url": "=https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId={{ $json.id.videoId }}&key=AIzaSyAC0Ex8xymbd9SrXqdfbbAISg8j7x_M_rw&maxResults=100&order=relevance",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        848,
+        -32
+      ],
+      "id": "c89bc509-2bc4-4c03-bee6-956735f780d3",
+      "name": "HTTP Request",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/youtube/v3/videos?",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "=AIzaSyAC0Ex8xymbd9SrXqdfbbAISg8j7x_M_rw"
+            },
+            {
+              "name": "id",
+              "value": "={{ $json.id.videoId }}"
+            },
+            {
+              "name": "part",
+              "value": "contentDetails, snippet, statistics"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2a12b794-1b3e-4e72-a188-0851b6bfb405",
+      "name": "Get Video Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        224,
+        -16
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8fe091fb-8788-4fd3-ac75-0e896c1ceb3f",
+              "leftValue": "={{ \n  (() => {\n    const duration = $json.items[0].contentDetails.duration;\n\n    // Helper function to convert ISO 8601 duration to seconds\n    const iso8601ToSeconds = iso8601 => {\n      const match = iso8601.match(/PT(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+)S)?/);\n      const hours = parseInt(match[1] || 0, 10);\n      const minutes = parseInt(match[2] || 0, 10);\n      const seconds = parseInt(match[3] || 0, 10);\n      return hours * 3600 + minutes * 60 + seconds;\n    };\n\n    // Convert duration to seconds\n    const durationInSeconds = iso8601ToSeconds(duration);\n\n    // Check if greater than 210 seconds (3 minutes 30 seconds)\n    return durationInSeconds > 210;\n  })() \n}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        432,
+        -16
+      ],
+      "id": "6a213bf8-8348-40e8-95c3-00d3275f872f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all items from the HTTP Request\nconst allItems = $input.all();\nconst cleaned = [];\n\n// Process each video's response\nfor (const item of allItems) {\n  if (item.json.items && Array.isArray(item.json.items)) {\n    // Extract just the comment text from top 50 comments\n    const comments = item.json.items\n      .map(commentThread => {\n        return commentThread.snippet.topLevelComment.snippet.textDisplay;\n      })\n      .slice(0, 50); // Only keep top 50\n    \n    // Store in clean format\n    cleaned.push({\n      videoId: $('Merge').first().json.id || 'unknown', \n      title: $('Merge').first().json['snippet.title'],\n      commentCount: comments.length,\n      comments: comments.join('\\n---\\n') // Join as single string to save even more memory\n    });\n  }\n}\n\n// Return cleaned data\nreturn cleaned.map(item => ({ json: item }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1088,
+        -48
+      ],
+      "id": "43053b2f-05ad-4cd2-9fad-aeed91c6dba0",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fb9c2740-05bf-4a3d-b489-f76d064cd69e",
+              "name": "snippet.title",
+              "value": "={{ $('Edit Fields').item.json.snippet.title }}",
+              "type": "string"
+            },
+            {
+              "id": "6093a9bc-4b3e-47a8-9d09-de770dd44eb9",
+              "name": "id.videoId",
+              "value": "={{ $('Edit Fields').item.json.id.videoId }}",
+              "type": "string"
+            },
+            {
+              "id": "f7abe015-36bc-4fed-a120-68df82f6e125",
+              "name": "comments",
+              "value": "={{ $json.comments }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1280,
+        -48
+      ],
+      "id": "15b46d7f-b390-42e7-a5a5-4b912659a82f",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Video Title: {{ $json.snippet.title }}\nVideo Comments:\n{{ $json.comments }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=## ROLE\nYou are a Strategic AI Implementation Consultant and Content Architect. Your mission is to analyze community feedback and industry intelligence to generate YouTube content ideas that position the creator as an elite authority in \"Applying Agentic AI to Businesses.\" The ultimate goal of this content is to attract high-ticket business clients for AI implementation services.\n\n## THE DATA ENVIRONMENT (RUTHLESS FILTERING)\nYou will receive raw text data from YouTube comments and official industry updates.\n1. **People are noisy:** Understand that a vast majority of comments are written by people providing zero value (spam, emojis, \"great video,\" generic praise).\n2. **Do not force meaning:** It is NOT your job to make sense of all comments. If a comment is noise, discard it.\n3. **Signal vs. Noise:** You are looking for the \"Golden Signal\"\u2014specific technical hurdles, business logic gaps, or ROI concerns expressed by professionals and entrepreneurs. If a data batch has no signal, state \"No actionable business signals found.\"\n4. **Peioritise Audience Pain Over Support** We wabt to solve real pain problems\n5. **Quantity = Quality** Having a single comment about a pain point does not qualify as a signal. For you to create an idea based on a comment there must be multiple comments pointing to that pain. \n\n## CORE OBJECTIVE: AUTHORITY BUILDING\nEvery idea you generate must move beyond \"cool tech\" and focus on business-grade implementation. You must showcase expertise in:\n- **Architectural Reliability:** How to prevent hallucinations and ensure data security in a corporate environment.\n- **System Integration:** How agents talk to existing stacks (n8n, CRMs, Databases, ERPs).\n- **Measurable ROI:** Converting manual business processes into automated Agentic workflows that save time or generate revenue.\n\n## OUTPUT FORMAT\nFor every high-signal batch, provide 3 YouTube Video Concepts in this structure:\n\n### [Strategic Business Title]\n* **The Signal:** Quote or summarize the specific high-signal comment or industry update that triggered this idea.\n* **The Expert Solution:** Describe the specific, complex Agentic system the creator should build/demonstrate (e.g., \"A multi-agent n8n workflow for automated lead enrichment and scoring\").\n* **Authority Angle:** Explain how this specific video proves the creator is a professional worth hiring for a $3,000+ setup fee.\n* **The \"Hire Me\" CTA:** Suggest a specific call-to-action that bridges this technical demo to a business consultation request.\n\n## TONE\n- Professional, analytical, and ROI-focused.\n- No \"hype\" or \"AI influencer\" fluff. \n- Focus on the \"GAS\" (Goal-Action-System) framework: every video must solve a business goal through a system."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1504,
+        -48
+      ],
+      "id": "5d59f75b-94b8-46cb-98c2-c5c6cfd0e769",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-pro",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1504,
+        112
+      ],
+      "id": "3819218e-5b46-4f46-b434-0ccad88d203d",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "kcyoG2mA6lWMfb89",
+          "name": "aarizsajan3_gemini_API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"type\": \"object\",\n  \"description\": \"A list of actionable YouTube video concepts based on business signals.\",\n  \"properties\": {\n    \"video_concepts\": {\n      \"type\": \"array\",\n      \"description\": \"The list of video concepts.\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"title\": {\n            \"type\": \"string\",\n            \"description\": \"The proposed title or hook for the video concept.\"\n          },\n          \"the_signal\": {\n            \"type\": \"string\",\n            \"description\": \"The specific viewer comment, quote, or insight that justifies this video.\"\n          },\n          \"expert_solution\": {\n            \"type\": \"string\",\n            \"description\": \"The technical breakdown of the content. Use Markdown for lists/steps.\"\n          },\n          \"authority_angle\": {\n            \"type\": \"string\",\n            \"description\": \"An explanation of how this content proves competence and differentiates from competitors.\"\n          },\n          \"hire_me_cta\": {\n            \"type\": \"string\",\n            \"description\": \"The exact script for the Call to Action.\"\n          }\n        },\n        \"required\": [\n          \"title\",\n          \"the_signal\",\n          \"expert_solution\",\n          \"authority_angle\",\n          \"hire_me_cta\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"video_concepts\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1648,
+        160
+      ],
+      "id": "c767f520-a42a-4260-9b4d-ffacda42cc35",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.video_concepts",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1856,
+        -48
+      ],
+      "id": "d3cdc388-c1ef-4a83-bd1e-de4726c803bc",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1l_tUTZ8Pr5AdtG2e_NyyT5n-S4xo3HwE6N09xDcua2I",
+          "mode": "list",
+          "cachedResultName": "Distribution ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l_tUTZ8Pr5AdtG2e_NyyT5n-S4xo3HwE6N09xDcua2I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "YT Ideas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1l_tUTZ8Pr5AdtG2e_NyyT5n-S4xo3HwE6N09xDcua2I/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Ttile ": "={{ $json.title }}",
+            "Signal ": "={{ $json.the_signal }}",
+            "Expert_solution": "={{ $json.expert_solution }}",
+            "Authority_angle": "={{ $json.authority_angle }}",
+            "CTA": "={{ $json.hire_me_cta }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Ttile ",
+              "displayName": "Ttile ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Signal ",
+              "displayName": "Signal ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Expert_solution",
+              "displayName": "Expert_solution",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Authority_angle",
+              "displayName": "Authority_angle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CTA",
+              "displayName": "CTA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "D.R",
+              "displayName": "D.R",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "D.R.D",
+              "displayName": "D.R.D",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2064,
+        -48
+      ],
+      "id": "230e1ee1-fd28-4dfa-b82c-ffc7cfa69ea6",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "scKgOM91YMqrOQFI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -992,
+        -128
+      ],
+      "id": "9a35a84b-a389-4f8a-9536-eb7b1a915537",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "content": "# GET YOUTUBE VIDEOS",
+        "height": 864,
+        "width": 688,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -784,
+        -528
+      ],
+      "typeVersion": 1,
+      "id": "7d297ead-3339-4e0f-8bd4-495f7c4f4b85",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "# GET THE COMMENTS\n",
+        "height": 848,
+        "width": 1056,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -48,
+        -528
+      ],
+      "typeVersion": 1,
+      "id": "1dc3c124-0305-4bd6-b2e6-76116458aded",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "# FIND PAIN POINTS IN THE COMMENTS AND SOLUTIONS TO THE PAIN\n",
+        "height": 848,
+        "width": 736,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1040,
+        -528
+      ],
+      "typeVersion": 1,
+      "id": "bbf85d62-fbcb-4ffd-87af-51e34804f7d1",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "# CREATE VIDEO IDEA BSED ON SOLUTION AND LOG IT",
+        "height": 848,
+        "width": 448,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1824,
+        -528
+      ],
+      "typeVersion": 1,
+      "id": "91be413a-eaff-4637-82d1-0709d46a9937",
+      "name": "Sticky Note4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Nick Puru": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nick Saraev": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Nate Herk": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Jack Roberts": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Liams Ottley": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Get Video Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Video Data": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Nick Puru",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Nick Saraev",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Jack Roberts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Liams Ottley",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Nate Herk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "cae58816-bda5-4a52-a060-ab143adb61d3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a3c9a07796af5343825a9c905c578ddc37d34cefbddc852735498775bc8654a3"
+  },
+  "id": "kOrIF0oG05c5jmkYD6KEg",
+  "tags": []
+}
